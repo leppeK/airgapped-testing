@@ -1,0 +1,17 @@
+machine:
+  features:
+    imageCache:
+      localEnabled: true
+  kubelet:
+    image: ghcr.io/siderolabs/kubelet:v1.33.4
+  install:
+    image: factory.talos.dev/metal-installer/98727da06263b40c5bcb84f9033aaba1b6afcd3b76c06730c57af8e7fe1b81fd:v1.10.7
+cluster:
+  apiServer:
+    image: registry.k8s.io/kube-apiserver:v1.33.4
+  controllerManager:
+    image: registry.k8s.io/kube-controller-manager:v1.33.4
+  proxy:
+    image: registry.k8s.io/kube-proxy:v1.33.4
+  scheduler:
+    image: registry.k8s.io/kube-scheduler:v1.33.4

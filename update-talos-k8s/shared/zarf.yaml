@@ -1,0 +1,14 @@
+kind: ZarfPackageConfig
+metadata:
+  name: talos-upgrade-shared
+  version: "v1.0.0"
+
+components:
+  - name: talos-upgrade-shared
+    required: true
+    manifests:
+      - name: talos-upgrade-shared
+        namespace: talos-upgrade
+        files:
+          - namespace.yaml
+          - service_account.yaml

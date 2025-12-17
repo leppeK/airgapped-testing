@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/siderolabs/talos/refs/heads/main/pkg/machinery/config/schemas/v1alpha1_config.schema.json
+machine:
+  # systemDiskEncryption:
+  #   ephemeral:
+  #     provider: luks2
+  #     keys:
+  #       - slot: 0
+  #         tpm: {}
+  #   state:
+  #     provider: luks2
+  #     keys:
+  #       - slot: 0
+  #         tpm: {}
+  kubelet:
+    defaultRuntimeSeccompProfileEnabled: true
+    disableManifestsDirectory: true
+  network:
+    interfaces:
+      - deviceSelector:
+          driver: r8169
+        dhcp: true
+        vip:
+          ip: 192.168.88.2
+  install:
+    disk: /dev/sda
+    wipe: false
+  nodeLabels:
+    node.kubernetes.io/exclude-from-external-load-balancers: ""
+cluster:
+  allowSchedulingOnControlPlanes: true
+  controlPlane:
+    endpoint: https://192.168.88.2:6443
+  clusterName: slab
+  apiServer:
+    extraArgs:
+      feature-gates: AuthorizeNodeWithSelectors=false

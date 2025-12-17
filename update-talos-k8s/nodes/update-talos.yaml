@@ -1,0 +1,38 @@
+---
+# https://kubernetes.io/docs/concepts/workloads/controllers/job/
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: upgrade-talos-###ZARF_VAR_POD_RANDOM###
+  namespace: talos-upgrade
+  labels:
+    app: upgrade-talos-###ZARF_VAR_POD_RANDOM###
+spec:
+  template:
+    metadata:
+      name: upgrade-talos-###ZARF_VAR_POD_RANDOM###
+      labels:
+        app: upgrade-talos-###ZARF_VAR_POD_RANDOM###
+    spec:
+      containers:
+        - name: upgrade-talos-###ZARF_VAR_POD_RANDOM###
+          image: ghcr.io/siderolabs/talosctl:###ZARF_CONST_TALOS_VERSION###
+          args:
+            [
+              "upgrade",
+              "-n",
+              "$(NODE)",
+              "--image",
+              "ghcr.io/siderolabs/installer:###ZARF_CONST_TALOS_VERSION###",
+            ]
+          volumeMounts:
+            - mountPath: /var/run/secrets/talos.dev
+              name: talos-secrets
+          env:
+            - name: NODE
+              value: ###ZARF_VAR_NODE_IP###
+      volumes:
+        - name: talos-secrets
+          secret:
+            secretName: talos-upgrade
+      restartPolicy: Never

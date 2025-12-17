@@ -1,0 +1,10 @@
+apiVersion: v1aplha1
+spec:
+  machine:
+    features:
+      kubernetesTalosAPIAccess:
+        enabled: true
+        allowedRoles:
+          - os:admin
+        allowedKubernetesNamespaces:
+          - kube-system

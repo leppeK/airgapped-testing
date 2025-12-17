@@ -1,0 +1,5 @@
+apiVersion: v1alpha1
+kind: RegistryAuthConfig
+name: 127.0.0.1:319999 # Registry endpoint to apply the authentication configuration to.
+username: zarf-pull # Username/password authentication.
+password: 2dcyHYqXxkPaxp!eltH2HCln

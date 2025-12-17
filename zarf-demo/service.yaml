@@ -1,0 +1,16 @@
+# https://kubernetes.io/docs/concepts/services-networking/service/
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-prototype
+  namespace: nginx
+spec:
+  selector:
+    app: nginx
+  type: NodePort
+  ports:
+    - name: nginx
+      protocol:
+      port: 80
+      targetPort: 80
+      nodePort: 30000

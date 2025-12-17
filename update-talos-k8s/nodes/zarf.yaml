@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/zarf-dev/zarf/v0.63.0/zarf.schema.json
+kind: ZarfPackageConfig
+metadata:
+  name: talos-upgrade-node
+  version: "###ZARF_PKG_TMPL_TALOS_VERSION###"
+
+constants:
+  - name: TALOS_VERSION
+    value: "###ZARF_PKG_TMPL_TALOS_VERSION###"
+    pattern: ^v?(\d+)(\.\d+){0,2}$
+  - name: ETCD_VERSION
+    value: "###ZARF_PKG_TMPL_ETCD_VERSION###"
+    pattern: ^v?(\d+)(\.\d+){0,2}$
+variables:
+  - name: NODE_IP
+    pattern: ^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$
+
+components:
+  - name: talos-upgrade
+    actions:
+      onDeploy:
+        before:
+          - cmd: |
+              cat /dev/urandom | tr -dc 'a-z0-9' | fold -w 7 | head -n 1
+            setVariables:
+              - name: POD_RANDOM
+    images:
+      - ghcr.io/siderolabs/installer:###ZARF_PKG_TMPL_TALOS_VERSION###
+      - ghcr.io/siderolabs/talosctl:###ZARF_PKG_TMPL_TALOS_VERSION###
+      - gcr.io/etcd-development/etcd:###ZARF_PKG_TMPL_ETCD_VERSION###
+    required: true
+    manifests:
+      - name: update-talos
+        namespace: talos-upgrade
+        files:
+          - update-talos.yaml

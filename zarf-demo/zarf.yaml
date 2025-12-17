@@ -1,0 +1,19 @@
+kind: ZarfPackageConfig
+metadata:
+  name: prototype-combined-resource
+  version: 0.9.0
+
+components:
+  # NOTE: each component is atomic
+  - name: nginx-remote
+    required: true
+    manifests:
+      - name: simple-nginx-deployment
+        namespace: nginx
+        # NOTE: reference online and offline resources to provide compatibility across airgap
+        files:
+          - https://k8s.io/examples/application/deployment.yaml@c57f73449b26eae02ca2a549c388807d49ef6d3f2dc040a9bbb1290128d97157
+          - service.yaml
+    # NOTE: instructing the tooling to bring in dependency software components
+    images:
+      - nginx:1.14.2
