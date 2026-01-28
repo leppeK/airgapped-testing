@@ -8,3 +8,4 @@ spec:
           - os:admin
         allowedKubernetesNamespaces:
           - kube-system
+          - talos-upgrade
