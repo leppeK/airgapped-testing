@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/siderolabs/talos/refs/heads/main/pkg/machinery/config/schemas/v1alpha1_config.schema.json
 cluster:
   network:
+    proxy:
+      disabled: true
     dnsDomain: cluster.local
     podSubnets:
       - 10.244.0.0/16
